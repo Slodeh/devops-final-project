@@ -14,7 +14,7 @@ pipeline {
 
         stage('Build JAR') {
             steps {
-                sh 'sh ./mvnw -B clean package'
+                sh 'sh ./mvnw -B -U -e clean package'
                 archiveArtifacts artifacts: 'target/*.jar', fingerprint: true
             }
         }
@@ -50,3 +50,4 @@ sh ./mvnw -B -s "$SETTINGS" org.apache.maven.plugins:maven-deploy-plugin:3.1.3:d
         }
     }
 }
+
